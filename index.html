@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<head>
+    <title>Sistemas S.A. de C.V. - Gestión de Tareas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="login-section" class="container">
+        <h2>Iniciar Sesión</h2>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Usuario:</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit">Ingresar</button>
+            <p id="login-error" class="error-msg"></p>
+        </form>
+    </div>
+
+    <div id="app-section" class="container" style="display: none;">
+        
+        <header>
+            <h2>Panel de Proyectos</h2>
+            <div class="user-info">
+                Usuario activo: <input type="text" id="logged-user" readonly>
+            </div>
+        </header>
+
+        <section class="task-registration">
+            <h3>Registrar Nueva Tarea</h3>
+            <p id="task-error" class="error-msg"></p>
+            <form id="task-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskId">Código (ID):</label>
+                        <input type="number" id="taskId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectId">ID del Proyecto:</label>
+                        <input type="number" id="projectId" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskTitle">Título de la tarea:</label>
+                    <input type="text" id="taskTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientName">Nombre del cliente:</label>
+                    <input type="text" id="clientName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="startDate">Fecha de inicio:</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDesc">Descripción:</label>
+                    <textarea id="taskDesc" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskComments">Comentarios:</label>
+                    <textarea id="taskComments" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskStatus">Estatus:</label>
+                    <input type="text" id="taskStatus" value="Por hacer" readonly>
+                </div>
+
+                <button type="submit">Guardar Tarea</button>
+            </form>
+        </section>
+
+        <section id="edit-section" class="task-registration" style="display: none; background-color: #eef8ff; border: 1px solid #b8daff; margin-top: 20px;">
+            <h3>Actualizar Tarea Seleccionada</h3>
+            <form id="edit-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ID Tarea (Solo lectura):</label>
+                        <input type="text" id="editTaskId" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStatus">Actualizar Estatus:</label>
+                        <select id="editStatus" style="width: 100%; padding: 8px;">
+                            <option value="En progreso">En progreso</option>
+                            <option value="Rechazado">Rechazado</option>
+                            <option value="Cancelado">Cancelado</option>
+                            <option value="Cerrado">Cerrado</option>
+                            <option value="En pruebas de calidad">En pruebas de calidad</option>
+                            <option value="En validación por el usuario">En validación por el usuario</option>
+                            <option value="En proceso de liberación">En proceso de liberación</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Comentarios Históricos:</label>
+                    <textarea id="editHistoricalComments" rows="3" readonly></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="editNewComment">Agregar Nuevo Comentario:</label>
+                    <textarea id="editNewComment" rows="2"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" style="background-color: #28a745;">Actualizar Tarea</button>
+                    <button type="button" id="btnCancelEdit" style="background-color: #6c757d;">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <hr>
+
+        <div style="margin-bottom: 15px;">
+            <label for="filterStatus" style="display: inline-block; margin-right: 10px;"><strong>Filtrar por estatus:</strong></label>
+            <select id="filterStatus" style="padding: 5px; width: 250px;">
+                <option value="Todos">Todos</option>
+                <option value="Por hacer">Por hacer</option>
+                <option value="En progreso">En progreso</option>
+                <option value="Rechazado">Rechazado</option>
+                <option value="Cancelado">Cancelado</option>
+                <option value="Cerrado">Cerrado</option>
+                <option value="En pruebas de calidad">En pruebas de calidad</option>
+                <option value="En validación por el usuario">En validación por el usuario</option>
+            </select>
+        </div>
+
+        <section class="task-list">
+            <h3>Backlog de Tareas</h3>
+            <table id="tasks-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Proyecto</th>
+                        <th>Título</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th>Descripción</th>
+                        <th>Estatus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
